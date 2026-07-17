@@ -1,0 +1,23 @@
+:host ::ng-deep .field__control {
+  width: 100%;
+}
+
+// p-password wraps its <input> in a span; stretch both so the field fills the row like a plain input.
+:host ::ng-deep .field {
+  p-password.field__control,
+  .p-password {
+    width: 100%;
+  }
+}
+
+.role-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.empty-message {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}

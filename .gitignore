@@ -1,0 +1,22 @@
+# .NET build output
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+*.user
+*.suo
+
+# Node / Angular (the CMS.NG subtree also has its own .gitignore)
+node_modules/
+dist/
+.angular/cache/
+
+# Logs / OS cruft
+*.log
+Thumbs.db
+.DS_Store
+.gstack/
+
+.claude/worktrees/

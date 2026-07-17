@@ -1,0 +1,20 @@
+<div class="qr">
+  @if (title) {
+    <div class="qr__title" data-testid="qr-title">{{ title }}</div>
+  }
+
+  @if (imageSrc(); as src) {
+    <img class="qr__img" [src]="src" [alt]="title || 'QR Code'" data-testid="qr-image" />
+    <p-button
+      label="下載 QR Code"
+      icon="pi pi-download"
+      severity="secondary"
+      [text]="true"
+      size="small"
+      data-testid="qr-download"
+      (onClick)="download()"
+    />
+  } @else if (failed()) {
+    <p class="qr__error" data-testid="qr-error">QR Code 產生失敗。</p>
+  }
+</div>

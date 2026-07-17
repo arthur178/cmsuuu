@@ -1,0 +1,15 @@
+:host ::ng-deep .field__control {
+  width: 100%;
+}
+
+:host ::ng-deep .p-inputnumber-input {
+  width: 100%;
+}
+
+/* n-n chips wrap instead of overflowing the control */
+:host ::ng-deep .p-multiselect-label {
+  white-space: normal;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}

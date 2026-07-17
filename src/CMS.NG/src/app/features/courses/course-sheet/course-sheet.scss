@@ -1,0 +1,93 @@
+:host {
+  display: block;
+}
+
+.sheet {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background: #ffffff;
+  color: #1e293b;
+  font-family:
+    'Segoe UI', system-ui, -apple-system, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+}
+
+.sheet__head {
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #1e293b;
+}
+
+.sheet__title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.sheet__subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 1rem;
+  color: #475569;
+}
+
+.sheet-section {
+  margin-bottom: 1.25rem;
+}
+
+.sheet-section__title {
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.sheet-row {
+  display: flex;
+  gap: 1rem;
+  padding: 0.4rem 0;
+}
+
+.sheet-row__label {
+  flex: 0 0 130px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.sheet-row__value {
+  flex: 1;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+}
+
+.sheet__foot {
+  margin-top: 1.5rem;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  text-align: right;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 15mm;
+  }
+
+  .sheet {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  // Keep a section heading with the rows that follow it.
+  .sheet-section__title {
+    break-after: avoid;
+  }
+
+  // Short rows stay intact across a page break; long free-text rows (課程大綱 etc.)
+  // are allowed to flow across pages so they never clip.
+  .sheet-row:not(.sheet-row--multiline) {
+    break-inside: avoid;
+  }
+}

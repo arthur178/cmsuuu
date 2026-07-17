@@ -1,0 +1,85 @@
+<div class="page-header">
+  <div class="page-header__titles">
+    <h2 class="page-header__title">檢視使用者</h2>
+    <span class="page-header__subtitle">{{ user()?.userId }}</span>
+  </div>
+  <div class="page-header__actions">
+    <app-row-audit-badge [tableName]="'AppUser'" [pkid]="user()?.pkid ?? 0" />
+    <p-button
+      label="返回"
+      icon="pi pi-arrow-left"
+      severity="secondary"
+      [text]="true"
+      data-testid="back-button"
+      (onClick)="back()"
+    />
+    <p-button
+      label="重設密碼"
+      icon="pi pi-key"
+      severity="secondary"
+      [outlined]="true"
+      data-testid="reset-password-button"
+      (onClick)="confirmResetPassword()"
+    />
+    <p-button label="編輯" icon="pi pi-pencil" data-testid="edit-button" (onClick)="edit()" />
+  </div>
+</div>
+
+@if (user(); as u) {
+  <div class="page-card">
+    <h3 class="page-card__title">使用者資料</h3>
+
+    <div class="view-row">
+      <div class="view-row__label">主代碼</div>
+      <div class="view-row__value" data-testid="view-pkid">{{ u.pkid }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">帳號</div>
+      <div class="view-row__value" data-testid="view-userId">{{ u.userId }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">使用者名稱</div>
+      <div class="view-row__value" data-testid="view-userName">{{ u.userName }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">啟用狀態</div>
+      <div class="view-row__value" data-testid="view-isActive">
+        <p-tag
+          [value]="u.isActive ? '啟用' : '停用'"
+          [severity]="u.isActive ? 'success' : 'secondary'"
+        />
+      </div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">密碼更新時間</div>
+      <div class="view-row__value" data-testid="view-passwordUpdatedTime">
+        {{
+          u.passwordUpdatedTime
+            ? (u.passwordUpdatedTime + 'Z' | date: 'yyyy-MM-dd HH:mm')
+            : '—'
+        }}
+      </div>
+    </div>
+  </div>
+
+  <div class="page-card">
+    <h3 class="page-card__title">角色（{{ u.roleCount }}）</h3>
+
+    @if (u.roles.length) {
+      <ul class="role-list" data-testid="view-roles">
+        @for (role of u.roles; track role.pkid) {
+          <li class="role-list__item">
+            <span>{{ role.roleName }} ({{ role.roleId }})</span>
+            <p-tag [value]="'等級 ' + role.permissionLevel" severity="info" />
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="empty-message">此使用者尚未指派角色。</p>
+    }
+  </div>
+} @else if (!loading()) {
+  <div class="page-card">
+    <p class="empty-message">查無此使用者。</p>
+  </div>
+}

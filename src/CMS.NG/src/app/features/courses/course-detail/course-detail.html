@@ -1,0 +1,230 @@
+<div class="page-header">
+  <div class="page-header__titles">
+    <h2 class="page-header__title">檢視課程</h2>
+    <span class="page-header__subtitle">{{ course()?.courseId }} {{ course()?.title }}</span>
+  </div>
+  <div class="page-header__actions">
+    <app-row-audit-badge [tableName]="'Course'" [pkid]="course()?.pkid ?? 0" />
+    <p-button
+      label="返回"
+      icon="pi pi-arrow-left"
+      severity="secondary"
+      [text]="true"
+      data-testid="back-button"
+      (onClick)="back()"
+    />
+    <p-button
+      label="匯出 PDF"
+      icon="pi pi-file-pdf"
+      severity="secondary"
+      [disabled]="!course()"
+      data-testid="export-pdf-button"
+      (onClick)="exportPdf()"
+    />
+    <p-button label="編輯" icon="pi pi-pencil" data-testid="edit-button" (onClick)="edit()" />
+  </div>
+</div>
+
+@if (course(); as c) {
+  <div class="page-card">
+    <h3 class="page-card__title">基本資料</h3>
+
+    <div class="view-row">
+      <div class="view-row__label">主代碼</div>
+      <div class="view-row__value" data-testid="view-pkid">{{ c.pkid }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">課程名稱</div>
+      <div class="view-row__value" data-testid="view-title">{{ c.title }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">官方課程名稱</div>
+      <div class="view-row__value">{{ c.officialTitle || '—' }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">簡介代碼</div>
+      <div class="view-row__value" data-testid="view-courseId">{{ c.courseId }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">科目代碼</div>
+      <div class="view-row__value">{{ c.prodCourseId }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">友善網址</div>
+      <div class="view-row__value">{{ c.friendlyUrl }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">顯示順序</div>
+      <div class="view-row__value">{{ c.displayOrder }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">上架日期</div>
+      <div class="view-row__value" data-testid="view-scheduleOn">{{ c.scheduleOn }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">下架日期</div>
+      <div class="view-row__value">{{ c.scheduleOff }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">時數</div>
+      <div class="view-row__value">{{ c.hour }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">定價</div>
+      <div class="view-row__value">{{ c.listPrice | number: '1.0-0' }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">點數</div>
+      <div class="view-row__value">{{ c.learningCredit | number: '1.1-1' }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">允許重聽</div>
+      <div class="view-row__value" data-testid="view-canRepeat">
+        <p-tag
+          [value]="c.canRepeat ? '是' : '否'"
+          [severity]="c.canRepeat ? 'success' : 'secondary'"
+        />
+      </div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">QR Code</div>
+      <div class="view-row__value">
+        <app-qr-code
+          [value]="qrUrl()"
+          [title]="c.courseId"
+          [downloadName]="c.courseId"
+          data-testid="course-qr"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="page-card">
+    <h3 class="page-card__title">分類</h3>
+
+    <div class="view-row">
+      <div class="view-row__label">原廠</div>
+      <div class="view-row__value" data-testid="view-partner">
+        @if (c.partner) {
+          <a [routerLink]="['/partners', c.partner.pkid]">{{ c.partner.name }}</a>
+        }
+      </div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">課程群組</div>
+      <div class="view-row__value" data-testid="view-course-group">
+        @if (c.courseGroup) {
+          <a [routerLink]="['/course-groups', c.courseGroup.pkid]">
+            {{ c.courseGroup.description }}
+          </a>
+        } @else {
+          —
+        }
+      </div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">上架狀態</div>
+      <div class="view-row__value" data-testid="view-publish-status">
+        @if (c.publishStatus) {
+          <a [routerLink]="['/publish-statuses', c.publishStatus.pkid]">
+            {{ c.publishStatus.description }}
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="page-card">
+    <h3 class="page-card__title">認證（{{ c.certificationCount }}）</h3>
+
+    @if (c.certificationNames.length) {
+      <div class="chip-list" data-testid="view-certifications">
+        @for (name of c.certificationNames; track name) {
+          <p-chip [label]="name" />
+        }
+      </div>
+    } @else {
+      <p class="empty-message">此課程尚未指派認證。</p>
+    }
+  </div>
+
+  <div class="page-card">
+    <h3 class="page-card__title">職務類別（{{ c.jobCategoryCount }}）</h3>
+
+    @if (c.jobCategoryNames.length) {
+      <div class="chip-list" data-testid="view-job-categories">
+        @for (name of c.jobCategoryNames; track name) {
+          <p-chip [label]="name" />
+        }
+      </div>
+    } @else {
+      <p class="empty-message">此課程尚未指派職務類別。</p>
+    }
+  </div>
+
+  <div class="page-card">
+    <h3 class="page-card__title">課程內容</h3>
+
+    <div class="view-row">
+      <div class="view-row__label">教材</div>
+      <div class="view-row__value view-row__value--text">{{ c.material || '—' }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">課程目標</div>
+      <div class="view-row__value view-row__value--text">{{ c.objective || '—' }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">適合對象</div>
+      <div class="view-row__value view-row__value--text">{{ c.target || '—' }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">先備知識</div>
+      <div class="view-row__value view-row__value--text">{{ c.prerequisites || '—' }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">課程大綱</div>
+      <div class="view-row__value view-row__value--text">{{ c.outline || '—' }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">考試／認證說明</div>
+      <div class="view-row__value view-row__value--text">{{ c.towardCertOrExam || '—' }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">備註</div>
+      <div class="view-row__value view-row__value--text">{{ c.note || '—' }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">其他資訊</div>
+      <div class="view-row__value view-row__value--text">{{ c.otherInfo || '—' }}</div>
+    </div>
+  </div>
+
+  <div class="page-card">
+    <h3 class="page-card__title">使用情形</h3>
+
+    <div class="view-row">
+      <div class="view-row__label">課程問答</div>
+      <div class="view-row__value" data-testid="view-faqCount">{{ c.faqCount }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">相關連結</div>
+      <div class="view-row__value" data-testid="view-relatedLinkCount">{{ c.relatedLinkCount }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">熱門課程</div>
+      <div class="view-row__value" data-testid="view-hotCourseCount">{{ c.hotCourseCount }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">推薦課程</div>
+      <div class="view-row__value" data-testid="view-recommCount">{{ c.recommCount }}</div>
+    </div>
+
+    @if (inUse()) {
+      <p class="hint-message">此課程已被使用，無法刪除。</p>
+    }
+  </div>
+} @else if (!loading()) {
+  <div class="page-card">
+    <p class="empty-message">查無此課程。</p>
+  </div>
+}

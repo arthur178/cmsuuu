@@ -1,0 +1,24 @@
+:host ::ng-deep .field__control {
+  width: 100%;
+}
+
+.field__inline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.field__hint {
+  display: block;
+  margin-top: 0.25rem;
+  color: #94a3b8;
+  font-size: 0.8rem;
+}
+
+/* n-n chips wrap instead of overflowing the control */
+:host ::ng-deep .p-multiselect-label {
+  white-space: normal;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}

@@ -1,0 +1,125 @@
+<form [formGroup]="form" (ngSubmit)="save()">
+  <div class="page-header">
+    <div class="page-header__titles">
+      <h2 class="page-header__title">{{ isEdit() ? '編輯合作廠商' : '新增合作廠商' }}</h2>
+    </div>
+    <div class="page-header__actions">
+      <app-row-audit-badge [tableName]="'Partner'" [pkid]="pkid" />
+      <p-button
+        label="取消"
+        icon="pi pi-times"
+        severity="secondary"
+        [text]="true"
+        type="button"
+        data-testid="cancel-button"
+        (onClick)="cancel()"
+      />
+      <p-button
+        label="儲存"
+        icon="pi pi-check"
+        type="submit"
+        [loading]="saving()"
+        data-testid="save-button"
+      />
+    </div>
+  </div>
+
+  <div class="page-card">
+    <h3 class="page-card__title">廠商資料</h3>
+
+    <div class="field">
+      <label class="field__label" for="name">廠商名稱<span class="field__required">*</span></label>
+      <input
+        id="name"
+        pInputText
+        class="field__control"
+        formControlName="name"
+        placeholder="請輸入廠商名稱"
+        maxlength="50"
+        data-testid="input-name"
+      />
+      @if (invalid('name')) {
+        <small class="field__error">廠商名稱為必填。</small>
+      }
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="appKey">應用代碼<span class="field__required">*</span></label>
+      <input
+        id="appKey"
+        pInputText
+        class="field__control"
+        formControlName="appKey"
+        maxlength="10"
+        data-testid="input-appKey"
+      />
+      @if (invalid('appKey')) {
+        <small class="field__error">應用代碼為必填。</small>
+      }
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="nameOnPartnerMenu">
+        選單顯示名稱<span class="field__required">*</span>
+      </label>
+      <input
+        id="nameOnPartnerMenu"
+        pInputText
+        class="field__control"
+        formControlName="nameOnPartnerMenu"
+        maxlength="200"
+        data-testid="input-nameOnPartnerMenu"
+      />
+      @if (invalid('nameOnPartnerMenu')) {
+        <small class="field__error">選單顯示名稱為必填。</small>
+      }
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="nameOnCourseDetailPage">
+        課程頁顯示名稱<span class="field__required">*</span>
+      </label>
+      <input
+        id="nameOnCourseDetailPage"
+        pInputText
+        class="field__control"
+        formControlName="nameOnCourseDetailPage"
+        maxlength="50"
+        data-testid="input-nameOnCourseDetailPage"
+      />
+      @if (invalid('nameOnCourseDetailPage')) {
+        <small class="field__error">課程頁顯示名稱為必填。</small>
+      }
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="displayOrder">
+        顯示順序<span class="field__required">*</span>
+      </label>
+      <p-inputnumber
+        inputId="displayOrder"
+        styleClass="field__control"
+        formControlName="displayOrder"
+        [min]="0"
+        [useGrouping]="false"
+        data-testid="input-displayOrder"
+      />
+      @if (invalid('displayOrder')) {
+        <small class="field__error">顯示順序為必填，且不可小於 0。</small>
+      }
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="imageFilename">圖檔名稱</label>
+      <input
+        id="imageFilename"
+        pInputText
+        class="field__control"
+        formControlName="imageFilename"
+        placeholder="選填"
+        maxlength="50"
+        data-testid="input-imageFilename"
+      />
+    </div>
+  </div>
+</form>

@@ -1,0 +1,21 @@
+.row-actions {
+  display: flex;
+  gap: 0.15rem;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 2rem 0;
+  color: #94a3b8;
+}
+
+.drawer-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}

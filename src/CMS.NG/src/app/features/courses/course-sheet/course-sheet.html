@@ -1,0 +1,24 @@
+@if (sheet(); as s) {
+  <article class="sheet" data-testid="course-sheet">
+    <header class="sheet__head">
+      <h1 class="sheet__title" data-testid="sheet-title">{{ s.title }}</h1>
+      @if (s.officialTitle) {
+        <p class="sheet__subtitle" data-testid="sheet-official-title">{{ s.officialTitle }}</p>
+      }
+    </header>
+
+    @for (section of s.sections; track section.title) {
+      <section class="sheet-section">
+        <h2 class="sheet-section__title">{{ section.title }}</h2>
+        @for (field of section.fields; track field.label) {
+          <div class="sheet-row" [class.sheet-row--multiline]="field.multiline">
+            <div class="sheet-row__label">{{ field.label }}</div>
+            <div class="sheet-row__value">{{ field.value }}</div>
+          </div>
+        }
+      </section>
+    }
+
+    <footer class="sheet__foot">產生日期：{{ generatedOn }}</footer>
+  </article>
+}

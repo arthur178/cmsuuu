@@ -1,0 +1,25 @@
+.role-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.role-list__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.9rem;
+}
+
+.role-list__item:last-child {
+  border-bottom: none;
+}
+
+.empty-message {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}

@@ -1,0 +1,72 @@
+@if (isAuthenticated()) {
+  <div class="layout" [class.layout--collapsed]="collapsed()">
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <span class="sidebar__logo">{{ title() }}</span>
+        <button
+          type="button"
+          class="sidebar__toggle"
+          (click)="toggleSidebar()"
+          [attr.aria-label]="collapsed() ? '展開選單' : '收合選單'"
+        >
+          <i class="pi" [class.pi-angle-left]="!collapsed()" [class.pi-angle-right]="collapsed()"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar__nav">
+        @for (group of visibleNavGroups(); track group.label) {
+          <div class="nav-group">
+            <button type="button" class="nav-group__header" (click)="toggleGroup(group)">
+              <i class="nav-group__icon" [ngClass]="group.icon"></i>
+              <span class="nav-group__label">{{ group.label }}</span>
+              <i
+                class="nav-group__chevron pi"
+                [class.pi-chevron-down]="group.expanded"
+                [class.pi-chevron-right]="!group.expanded"
+              ></i>
+            </button>
+
+            @if (group.expanded) {
+              <ul class="nav-group__items">
+                @for (item of group.items; track item.route) {
+                  <li>
+                    <a class="nav-item" [routerLink]="item.route" routerLinkActive="nav-item--active">
+                      <i class="nav-item__icon" [ngClass]="item.icon"></i>
+                      <span class="nav-item__label">{{ item.label }}</span>
+                    </a>
+                  </li>
+                }
+              </ul>
+            }
+          </div>
+        }
+      </nav>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button
+          type="button"
+          class="topbar__user"
+          (click)="userMenu.toggle($event)"
+          aria-haspopup="true"
+          data-testid="user-menu-trigger"
+        >
+          <i class="pi pi-user"></i>
+          <span class="topbar__username">{{ userName() }}</span>
+          <i class="pi pi-chevron-down topbar__caret"></i>
+        </button>
+        <p-menu #userMenu [model]="userMenuItems" [popup]="true" appendTo="body" />
+      </header>
+
+      <main class="content">
+        <router-outlet />
+      </main>
+    </div>
+  </div>
+} @else {
+  <router-outlet />
+}
+
+<p-toast position="top-right" />
+<p-confirmDialog />

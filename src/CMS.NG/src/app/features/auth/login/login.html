@@ -1,0 +1,46 @@
+<div class="login">
+  <form class="login__card" [formGroup]="form" (ngSubmit)="submit()">
+    <h1 class="login__title">UWA CMS</h1>
+    <p class="login__subtitle">請登入以繼續</p>
+
+    @if (errorMessage()) {
+      <div class="login__error" role="alert">{{ errorMessage() }}</div>
+    }
+
+    <label class="login__field">
+      <span class="login__label">帳號 User ID</span>
+      <input
+        pInputText
+        type="text"
+        formControlName="userId"
+        autocomplete="username"
+        [class.ng-invalid]="invalid('userId')"
+      />
+      @if (invalid('userId')) {
+        <small class="login__hint">請輸入帳號。</small>
+      }
+    </label>
+
+    <label class="login__field">
+      <span class="login__label">密碼 Password</span>
+      <p-password
+        formControlName="password"
+        [feedback]="false"
+        [toggleMask]="true"
+        inputStyleClass="login__password-input"
+        styleClass="login__password"
+        autocomplete="current-password"
+      />
+      @if (invalid('password')) {
+        <small class="login__hint">請輸入密碼。</small>
+      }
+    </label>
+
+    <p-button
+      type="submit"
+      label="登入 Login"
+      styleClass="login__submit"
+      [loading]="submitting()"
+    />
+  </form>
+</div>

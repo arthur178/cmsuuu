@@ -1,0 +1,61 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-Command *)",
+      "PowerShell(winget install *)",
+      "PowerShell(gh *)",
+      "PowerShell($env:Path = [Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); \"node:\"; try { & node --version } catch { \"not found\" }; \"npm:\"; try { & npm --version } catch { \"not found\" }; \"ng:\"; try { & ng version } catch { \"not found\" })",
+      "PowerShell(npm install *)",
+      "PowerShell($env:Path = [Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); & node --version)",
+      "PowerShell(ng version *)",
+      "PowerShell(bun *)",
+      "PowerShell(code *)",
+      "Bash(dotnet --version)",
+      "Bash(npm -v)",
+      "Bash(npx -v)",
+      "Bash(dotnet --list-sdks)",
+      "Bash(dotnet --list-runtimes)",
+      "Bash(dotnet sln *)",
+      "Bash(dotnet add *)",
+      "Bash(dotnet build *)",
+      "Bash(dotnet test *)",
+      "Bash(npx -y @angular/cli@20 new CMS.NG --routing --style=scss --ssr=false --skip-git --skip-tests=false --package-manager=npm --defaults)",
+      "Bash(npm install *)",
+      "Bash(node -e \"const p=require\\('./package.json'\\);console.log\\('angular:',p.dependencies['@angular/core'],'primeng:',p.dependencies['primeng'],'themes:',p.dependencies['@primeuix/themes']\\)\")",
+      "Bash(npx ng *)",
+      "Bash(sqlcmd -S \".\\\\SQLEXPRESS\" -E -C -Q \"SELECT name FROM sys.databases\")",
+      "Bash(sqlcmd -S \".\\\\SQLEXPRESS\" -E -C -d CMS -Q \"SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME IN \\('AppRole','AppUser','AppUserRole'\\); SELECT COUNT\\(*\\) AS RoleCount FROM AppRole;\")",
+      "Bash(curl -s -o /dev/null http://localhost:5000/swagger/v1/swagger.json)",
+      "Bash(curl -s http://localhost:5000/api/approles)",
+      "Bash(curl -s -X POST http://localhost:5000/api/approles/query -H \"Content-Type: application/json\" -d '{\"keyword\":\"admin\"}')",
+      "Bash(curl -s http://localhost:5000/api/approles/1)",
+      "Bash(curl -s http://localhost:5000/api/lookups/appusers)",
+      "Bash(curl -s -X POST http://localhost:5000/api/approles -H \"Content-Type: application/json\" -d '{\"pkid\":0,\"roleId\":\"Editor\",\"roleName\":\"Editor\",\"permissionLevel\":50,\"description\":\"編輯者\",\"userPkids\":[8]}' -w \"\\\\nHTTP %{http_code}\\\\n\")",
+      "Bash(curl -s -X POST http://localhost:5000/api/approles -H \"Content-Type: application/json\" -d '{\"pkid\":0,\"roleId\":\"Editor\",\"roleName\":\"dup\",\"permissionLevel\":50,\"description\":\"x\",\"userPkids\":[]}' -w \"\\\\nHTTP %{http_code}\\\\n\")",
+      "Bash(curl -s -X POST http://localhost:5000/api/approles -H 'Content-Type: application/json; charset=utf-8' --data-binary @/c/Users/Admin/AppData/Local/Temp/claude/C--dev-cms/4ca231e0-75bf-4aca-a89f-b4e82668fda4/scratchpad/create.json -w '\\\\nHTTP %{http_code}\\\\n')",
+      "Bash(curl -s -X PUT http://localhost:5000/api/approles -H 'Content-Type: application/json; charset=utf-8' --data-binary @/c/Users/Admin/AppData/Local/Temp/claude/C--dev-cms/4ca231e0-75bf-4aca-a89f-b4e82668fda4/scratchpad/update.json -w '\\\\nHTTP %{http_code}\\\\n')",
+      "Bash(curl -s -X DELETE http://localhost:5000/api/approles/4 -w \"HTTP %{http_code}\\\\n\")",
+      "Bash(curl -s -X DELETE http://localhost:5000/api/approles/5 -w \"HTTP %{http_code}\\\\n\")",
+      "Bash(curl -s -X DELETE http://localhost:5000/api/approles/999 -w \"HTTP %{http_code}\\\\n\")",
+      "Bash(curl -s -o /dev/null http://localhost:4200)",
+      "Bash(node -e \"try{console.log\\(require\\('puppeteer'\\).executablePath\\(\\)\\)}catch\\(e\\){console.log\\('no puppeteer'\\)}\")",
+      "Bash(sqlcmd *)",
+      "PowerShell($c = Get-Command jq -ErrorAction SilentlyContinue; if \\($c\\) { \"FOUND: $\\($c.Source\\)\"; jq --version } else { \"NOT FOUND on PATH\" })",
+      "PowerShell($w = Get-Command winget -ErrorAction SilentlyContinue; if \\($w\\) { \"winget: $\\($w.Source\\)\" } else { \"winget: absent\" }; $s = Get-Command scoop -ErrorAction SilentlyContinue; if \\($s\\) { \"scoop: $\\($s.Source\\)\" } else { \"scoop: absent\" }; $ch = Get-Command choco -ErrorAction SilentlyContinue; if \\($ch\\) { \"choco: $\\($ch.Source\\)\" } else { \"choco: absent\" })",
+      "Bash(command -v jq)",
+      "Bash(jq --version)",
+      "Bash(echo '{\"workspace\":{\"current_dir\":\"C:\\\\\\\\dev\\\\\\\\cms\"},\"cwd\":\"C:\\\\\\\\dev\\\\\\\\cms\",\"model\":{\"display_name\":\"Opus 4.8\"},\"context_window\":{\"used_percentage\":6.2}}')",
+      "Bash(bash ~/.claude/statusline-command.sh)",
+      "PowerShell(winget uninstall *)",
+      "PowerShell(sqlcmd *)",
+      "PowerShell(try { Get-Content 'C:\\\\dev\\\\cms\\\\.claude\\\\settings.local.json' -Raw | ConvertFrom-Json | Out-Null; \"VALID JSON\" } catch { \"STILL INVALID: $\\($_.Exception.Message\\)\" })",
+      "PowerShell(git config *)"
+    ]
+  },
+  "skillOverrides": {
+    "crud": "name-only"
+  },
+  "worktree": {
+    "baseRef": "head"
+  }
+}

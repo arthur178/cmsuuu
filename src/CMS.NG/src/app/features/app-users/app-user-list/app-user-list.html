@@ -1,0 +1,174 @@
+<div class="page-header">
+  <div class="page-header__titles">
+    <h2 class="page-header__title">使用者 AppUser</h2>
+    <span class="page-header__subtitle">系統登入帳號</span>
+  </div>
+  <div class="page-header__actions">
+    <p-button
+      label="搜尋條件"
+      icon="pi pi-filter"
+      severity="secondary"
+      [text]="true"
+      data-testid="filter-button"
+      (onClick)="filterVisible.set(true)"
+    />
+    <p-button label="新增" icon="pi pi-plus" data-testid="add-button" (onClick)="add()" />
+  </div>
+</div>
+
+<div class="page-card">
+  <p-table
+    [value]="users()"
+    [loading]="loading()"
+    [paginator]="true"
+    [rows]="rows"
+    [first]="first"
+    [rowsPerPageOptions]="[10, 20, 50]"
+    [sortField]="sort.field"
+    [sortOrder]="sort.order"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="{first}–{last} 筆，共 {totalRecords} 筆"
+    paginatorPosition="top"
+    dataKey="pkid"
+    styleClass="p-datatable-sm p-datatable-gridlines"
+    (onSort)="onSort($event)"
+    (onPage)="onPage($event)"
+  >
+    <ng-template #header>
+      <tr>
+        <th pSortableColumn="pkid" style="width: 6rem">主代碼 <p-sortIcon field="pkid" /></th>
+        <th pSortableColumn="userId">帳號 <p-sortIcon field="userId" /></th>
+        <th pSortableColumn="userName">使用者名稱 <p-sortIcon field="userName" /></th>
+        <th pSortableColumn="isActive" style="width: 8rem">
+          啟用狀態 <p-sortIcon field="isActive" />
+        </th>
+        <th pSortableColumn="roleCount" style="width: 7rem">
+          角色數 <p-sortIcon field="roleCount" />
+        </th>
+        <th pSortableColumn="passwordUpdatedTime" style="width: 12rem">
+          密碼更新時間 <p-sortIcon field="passwordUpdatedTime" />
+        </th>
+        <th style="width: 9rem">操作</th>
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-user>
+      <tr [attr.data-testid]="'user-row-' + user.pkid">
+        <td>{{ user.pkid }}</td>
+        <td>{{ user.userId }}</td>
+        <td>{{ user.userName }}</td>
+        <td>
+          <p-tag
+            [value]="user.isActive ? '啟用' : '停用'"
+            [severity]="user.isActive ? 'success' : 'secondary'"
+          />
+        </td>
+        <td class="text-right">{{ user.roleCount }}</td>
+        <td>
+          {{
+            user.passwordUpdatedTime
+              ? (user.passwordUpdatedTime + 'Z' | date: 'yyyy-MM-dd HH:mm')
+              : '—'
+          }}
+        </td>
+        <td>
+          <div class="row-actions">
+            <p-button
+              icon="pi pi-eye"
+              severity="info"
+              [text]="true"
+              pTooltip="檢視"
+              [attr.data-testid]="'view-' + user.pkid"
+              (onClick)="view(user)"
+            />
+            <p-button
+              icon="pi pi-pencil"
+              severity="primary"
+              [text]="true"
+              pTooltip="編輯"
+              [attr.data-testid]="'edit-' + user.pkid"
+              (onClick)="edit(user)"
+            />
+            <p-button
+              icon="pi pi-trash"
+              severity="danger"
+              [text]="true"
+              pTooltip="刪除"
+              [attr.data-testid]="'delete-' + user.pkid"
+              (onClick)="confirmDelete(user)"
+            />
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template #emptymessage>
+      <tr>
+        <td colspan="7" class="empty-message">查無資料。</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<p-drawer
+  header="搜尋條件"
+  position="right"
+  [visible]="filterVisible()"
+  (visibleChange)="filterVisible.set($event)"
+  styleClass="filter-drawer"
+>
+  <div class="field">
+    <label class="field__label" for="keyword">關鍵字</label>
+    <input
+      id="keyword"
+      pInputText
+      class="field__control"
+      placeholder="帳號 / 使用者名稱"
+      data-testid="filter-keyword"
+      [(ngModel)]="filters.keyword"
+      (keyup.enter)="search()"
+    />
+  </div>
+
+  <div class="field">
+    <label class="field__label" for="isActive">啟用狀態</label>
+    <p-select
+      inputId="isActive"
+      styleClass="field__control"
+      [options]="activeOptions"
+      optionLabel="label"
+      optionValue="value"
+      appendTo="body"
+      data-testid="filter-isActive"
+      [(ngModel)]="filters.isActive"
+    />
+  </div>
+
+  <div class="field">
+    <label class="field__label" for="rolePkid">角色</label>
+    <p-select
+      inputId="rolePkid"
+      styleClass="field__control"
+      [options]="roleOptions()"
+      optionLabel="label"
+      optionValue="pkid"
+      placeholder="全部"
+      appendTo="body"
+      [filter]="true"
+      [showClear]="true"
+      data-testid="filter-rolePkid"
+      [(ngModel)]="filters.rolePkid"
+    />
+  </div>
+
+  <div class="drawer-actions">
+    <p-button
+      label="清除"
+      severity="secondary"
+      [outlined]="true"
+      data-testid="reset-button"
+      (onClick)="resetFilters()"
+    />
+    <p-button label="搜尋" icon="pi pi-search" data-testid="search-button" (onClick)="search()" />
+  </div>
+</p-drawer>

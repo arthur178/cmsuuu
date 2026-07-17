@@ -1,0 +1,105 @@
+<form [formGroup]="form" (ngSubmit)="save()">
+  <div class="page-header">
+    <div class="page-header__titles">
+      <h2 class="page-header__title">{{ isEdit() ? '編輯發布狀態' : '新增發布狀態' }}</h2>
+    </div>
+    <div class="page-header__actions">
+      <app-row-audit-badge [tableName]="'PublishStatus'" [pkid]="pkid" />
+      <p-button
+        label="取消"
+        icon="pi pi-times"
+        severity="secondary"
+        [text]="true"
+        type="button"
+        data-testid="cancel-button"
+        (onClick)="cancel()"
+      />
+      <p-button
+        label="儲存"
+        icon="pi pi-check"
+        type="submit"
+        [loading]="saving()"
+        data-testid="save-button"
+      />
+    </div>
+  </div>
+
+  <div class="page-card">
+    <h3 class="page-card__title">發布狀態資料</h3>
+
+    <div class="field">
+      <label class="field__label" for="pkid">
+        主代碼<span class="field__required">*</span>
+      </label>
+      <p-inputnumber
+        inputId="pkid"
+        styleClass="field__control"
+        formControlName="pkid"
+        [min]="1"
+        [max]="255"
+        [useGrouping]="false"
+        data-testid="input-pkid"
+      />
+      @if (isEdit()) {
+        <small class="field__hint">主代碼為課程與活動參照的鍵值，建立後不可變更。</small>
+      } @else {
+        <small class="field__hint">主代碼由您指定（1–255），此資料表不會自動編號。</small>
+      }
+      @if (invalid('pkid')) {
+        <small class="field__error">主代碼為必填，且需介於 1 到 255。</small>
+      }
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="description">
+        狀態說明<span class="field__required">*</span>
+      </label>
+      <input
+        id="description"
+        pInputText
+        class="field__control"
+        formControlName="description"
+        placeholder="請輸入狀態說明"
+        maxlength="50"
+        data-testid="input-description"
+      />
+      @if (invalid('description')) {
+        <small class="field__error">狀態說明為必填。</small>
+      }
+    </div>
+  </div>
+
+  <div class="page-card">
+    <h3 class="page-card__title">狀態旗標</h3>
+
+    <div class="flag-field">
+      <p-checkbox
+        inputId="isDraft"
+        formControlName="isDraft"
+        [binary]="true"
+        data-testid="input-isDraft"
+      />
+      <label for="isDraft">草稿</label>
+    </div>
+
+    <div class="flag-field">
+      <p-checkbox
+        inputId="isPublished"
+        formControlName="isPublished"
+        [binary]="true"
+        data-testid="input-isPublished"
+      />
+      <label for="isPublished">已發布</label>
+    </div>
+
+    <div class="flag-field">
+      <p-checkbox
+        inputId="isDiscontinued"
+        formControlName="isDiscontinued"
+        [binary]="true"
+        data-testid="input-isDiscontinued"
+      />
+      <label for="isDiscontinued">已下架</label>
+    </div>
+  </div>
+</form>

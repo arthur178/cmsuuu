@@ -1,0 +1,46 @@
+/*
+ * Freeze the action toolbar (title + Save/Cancel) at the top of the content column while the form
+ * body scrolls underneath it. The window is the scroll container and the toolbar lives inside the
+ * content region, so `sticky` pins it there without ever covering the left sidebar (a separate
+ * column) — and there is no app top-header to overlap. z-index keeps it above the form fields;
+ * PrimeNG dropdown/date panels use appendTo="body" (far higher z-index) so they still show on top.
+ */
+.course-form__toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  /* A touch more shadow so the pinned bar reads as separate from fields sliding under it. */
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+}
+
+:host ::ng-deep .field__control {
+  width: 100%;
+}
+
+:host ::ng-deep .p-inputnumber-input,
+:host ::ng-deep .p-datepicker-input {
+  width: 100%;
+}
+
+/* n-n chips wrap instead of overflowing the control */
+:host ::ng-deep .p-multiselect-label {
+  white-space: normal;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.field__hint {
+  display: block;
+  margin-top: 0.3rem;
+  color: #94a3b8;
+  font-size: 0.8rem;
+}
+
+.flag-field {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0;
+  font-size: 0.9rem;
+}

@@ -1,0 +1,61 @@
+<form class="promo-form" [formGroup]="form" (ngSubmit)="submit()">
+  <div class="promo-form__row">
+    <label class="promo-form__label" for="promoCode">PromoCode:</label>
+    <p-select
+      inputId="promoCode"
+      class="promo-form__control"
+      formControlName="promotionPkid"
+      [options]="promoOptions"
+      optionLabel="label"
+      optionValue="pkid"
+      [filter]="true"
+      filterBy="label"
+      [virtualScroll]="promoOptions.length > 100"
+      [virtualScrollItemSize]="43"
+      appendTo="body"
+      placeholder="選擇 PromoCode"
+      data-testid="promo-select"
+    />
+  </div>
+
+  <div class="promo-form__row">
+    <label class="promo-form__label" for="topic">Topic:</label>
+    <input
+      pInputText
+      id="topic"
+      class="promo-form__control"
+      formControlName="topic"
+      maxlength="100"
+      data-testid="topic-input"
+    />
+  </div>
+
+  <div class="promo-form__row">
+    <label class="promo-form__label" for="description">Description:</label>
+    <input
+      pInputText
+      id="description"
+      class="promo-form__control"
+      formControlName="description"
+      maxlength="300"
+      data-testid="description-input"
+    />
+  </div>
+
+  <div class="promo-form__actions">
+    @if (seed.pkid) {
+      <app-row-audit-badge [tableName]="'FeaturedPromoItem'" [pkid]="seed.pkid" />
+    }
+    <button
+      type="submit"
+      class="link-btn"
+      [disabled]="form.invalid"
+      data-testid="save-btn"
+    >
+      Save
+    </button>
+    <button type="button" class="link-btn" (click)="cancel.emit()" data-testid="cancel-btn">
+      Cancel
+    </button>
+  </div>
+</form>

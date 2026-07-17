@@ -1,0 +1,96 @@
+<div class="page-header">
+  <div class="page-header__titles">
+    <h2 class="page-header__title">檢視合作廠商</h2>
+    <span class="page-header__subtitle">{{ partner()?.name }}</span>
+  </div>
+  <div class="page-header__actions">
+    <app-row-audit-badge [tableName]="'Partner'" [pkid]="partner()?.pkid ?? 0" />
+    <p-button
+      label="返回"
+      icon="pi pi-arrow-left"
+      severity="secondary"
+      [text]="true"
+      data-testid="back-button"
+      (onClick)="back()"
+    />
+    <p-button label="編輯" icon="pi pi-pencil" data-testid="edit-button" (onClick)="edit()" />
+  </div>
+</div>
+
+@if (partner(); as p) {
+  <div class="page-card">
+    <h3 class="page-card__title">廠商資料</h3>
+
+    <div class="view-row">
+      <div class="view-row__label">主代碼</div>
+      <div class="view-row__value" data-testid="view-pkid">{{ p.pkid }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">廠商名稱</div>
+      <div class="view-row__value" data-testid="view-name">{{ p.name }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">應用代碼</div>
+      <div class="view-row__value" data-testid="view-appKey">{{ p.appKey }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">選單顯示名稱</div>
+      <div class="view-row__value" data-testid="view-nameOnPartnerMenu">
+        {{ p.nameOnPartnerMenu }}
+      </div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">課程頁顯示名稱</div>
+      <div class="view-row__value" data-testid="view-nameOnCourseDetailPage">
+        {{ p.nameOnCourseDetailPage }}
+      </div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">顯示順序</div>
+      <div class="view-row__value" data-testid="view-displayOrder">{{ p.displayOrder }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">圖檔名稱</div>
+      <div class="view-row__value" data-testid="view-imageFilename">
+        {{ p.imageFilename || '—' }}
+      </div>
+    </div>
+  </div>
+
+  <div class="page-card">
+    <h3 class="page-card__title">使用情形</h3>
+
+    <div class="view-row">
+      <div class="view-row__label">課程數</div>
+      <div class="view-row__value" data-testid="view-courseCount">{{ p.courseCount }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">認證數</div>
+      <div class="view-row__value" data-testid="view-certificationCount">
+        {{ p.certificationCount }}
+      </div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">課程群組數</div>
+      <div class="view-row__value" data-testid="view-courseGroupCount">
+        {{ p.courseGroupCount }}
+      </div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">活動數</div>
+      <div class="view-row__value" data-testid="view-promotionCount">{{ p.promotionCount }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">說明會數</div>
+      <div class="view-row__value" data-testid="view-seminarCount">{{ p.seminarCount }}</div>
+    </div>
+
+    @if (inUse()) {
+      <p class="hint-message">此合作廠商已被使用，無法刪除。</p>
+    }
+  </div>
+} @else if (!loading()) {
+  <div class="page-card">
+    <p class="empty-message">查無此合作廠商。</p>
+  </div>
+}

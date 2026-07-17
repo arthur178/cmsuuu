@@ -1,0 +1,87 @@
+<div class="promo-grid">
+  <h2 class="promo-grid__title">上稿作業 FeaturedPromoItem</h2>
+
+  <!-- Training-centre tabs -->
+  <div class="tabs" role="tablist">
+    @for (center of trainingCenters(); track center.pkid) {
+      <button
+        type="button"
+        role="tab"
+        class="tabs__tab"
+        [class.tabs__tab--active]="activeCenter() === center.pkid"
+        [attr.aria-selected]="activeCenter() === center.pkid"
+        (click)="selectCenter(center.pkid)"
+        [attr.data-testid]="'tab-' + center.pkid"
+      >
+        {{ center.label }}
+      </button>
+    }
+  </div>
+
+  <!-- Week navigator -->
+  <div class="weeknav">
+    <button
+      type="button"
+      class="link-btn"
+      (click)="prevWeek()"
+      aria-label="上一週"
+      data-testid="prev-week"
+    >
+      &lt;&lt;--
+    </button>
+    <span class="weeknav__label" data-testid="week-label">{{ weekLabel() }}</span>
+    <button
+      type="button"
+      class="link-btn"
+      (click)="nextWeek()"
+      aria-label="下一週"
+      data-testid="next-week"
+    >
+      --&gt;&gt;
+    </button>
+  </div>
+
+  <!-- Day groups -->
+  @for (day of weekDays(); track day.iso) {
+    <div class="day" [attr.data-testid]="'day-' + day.iso">
+      <div class="day__header">{{ day.label }} ({{ day.weekday }})</div>
+
+      @for (slot of slots; track slot) {
+        @let item = cellItem(day.iso, slot);
+
+        <div class="slot" [attr.data-testid]="'slot-' + day.iso + '-' + slot">
+          <span class="slot__num">{{ slot }}</span>
+
+          @if (isEditingItem(item) || isEditingNew(day.iso, slot)) {
+            <!-- Inline Edit / New / Paste form -->
+            <div class="slot__form">
+              <app-featured-promo-item-form
+                [promotions]="promotions()"
+                [seed]="editSeed!"
+                (save)="onSave($event)"
+                (cancel)="cancelEdit()"
+              />
+            </div>
+          } @else if (item) {
+            <!-- Filled slot -->
+            <button type="button" class="link-btn" (click)="move(item, 'down')" title="往下移" aria-label="往下移">+</button>
+            <button type="button" class="link-btn" (click)="move(item, 'up')" title="往上移" aria-label="往上移">-</button>
+            <button type="button" class="link-btn" (click)="startEdit(item)" data-testid="edit-link">Edit</button>
+            <button type="button" class="link-btn" (click)="copy(item)" data-testid="copy-link">Copy</button>
+            <button type="button" class="link-btn" (click)="confirmDelete(item)" data-testid="delete-link">Delete</button>
+
+            <span class="slot__field slot__field--code">{{ item.promotion?.promoCode }}</span>
+            <span class="slot__field slot__field--topic">{{ item.topic }}</span>
+            <span class="slot__field slot__field--desc">{{ item.description }}</span>
+          } @else {
+            <!-- Empty slot -->
+            <button type="button" class="link-btn" (click)="startNew(day.iso, slot)" data-testid="new-link">Edit</button>
+            @if (clipboard()) {
+              <button type="button" class="link-btn" (click)="startPaste(day.iso, slot)" data-testid="paste-link">Paste</button>
+            }
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

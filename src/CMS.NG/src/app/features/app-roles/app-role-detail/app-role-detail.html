@@ -1,0 +1,69 @@
+<div class="page-header">
+  <div class="page-header__titles">
+    <h2 class="page-header__title">檢視角色</h2>
+    <span class="page-header__subtitle">{{ role()?.roleId }}</span>
+  </div>
+  <div class="page-header__actions">
+    <app-row-audit-badge [tableName]="'AppRole'" [pkid]="role()?.pkid ?? 0" />
+    <p-button
+      label="返回"
+      icon="pi pi-arrow-left"
+      severity="secondary"
+      [text]="true"
+      data-testid="back-button"
+      (onClick)="back()"
+    />
+    <p-button label="編輯" icon="pi pi-pencil" data-testid="edit-button" (onClick)="edit()" />
+  </div>
+</div>
+
+@if (role(); as r) {
+  <div class="page-card">
+    <h3 class="page-card__title">角色資料</h3>
+
+    <div class="view-row">
+      <div class="view-row__label">主代碼</div>
+      <div class="view-row__value" data-testid="view-pkid">{{ r.pkid }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">角色代碼</div>
+      <div class="view-row__value" data-testid="view-roleId">{{ r.roleId }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">角色名稱</div>
+      <div class="view-row__value" data-testid="view-roleName">{{ r.roleName }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">權限等級</div>
+      <div class="view-row__value" data-testid="view-permissionLevel">{{ r.permissionLevel }}</div>
+    </div>
+    <div class="view-row">
+      <div class="view-row__label">描述</div>
+      <div class="view-row__value" data-testid="view-description">{{ r.description }}</div>
+    </div>
+  </div>
+
+  <div class="page-card">
+    <h3 class="page-card__title">使用者（{{ r.userCount }}）</h3>
+
+    @if (r.users.length) {
+      <ul class="user-list" data-testid="view-users">
+        @for (user of r.users; track user.pkid) {
+          <li class="user-list__item">
+            <span>{{ user.userName }} ({{ user.userId }})</span>
+            <p-tag
+              [value]="user.isActive ? '啟用' : '停用'"
+              [severity]="user.isActive ? 'success' : 'secondary'"
+            />
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="empty-message">此角色尚未指派使用者。</p>
+    }
+  </div>
+} @else if (!loading()) {
+  <div class="page-card">
+    <p class="empty-message">查無此角色。</p>
+  </div>
+}

@@ -1,0 +1,48 @@
+<form [formGroup]="form" (ngSubmit)="save()">
+  <div class="page-header">
+    <div class="page-header__titles">
+      <h2 class="page-header__title">{{ isEdit() ? '編輯課程群組' : '新增課程群組' }}</h2>
+    </div>
+    <div class="page-header__actions">
+      <app-row-audit-badge [tableName]="'CourseGroup'" [pkid]="pkid" />
+      <p-button
+        label="取消"
+        icon="pi pi-times"
+        severity="secondary"
+        [text]="true"
+        type="button"
+        data-testid="cancel-button"
+        (onClick)="cancel()"
+      />
+      <p-button
+        label="儲存"
+        icon="pi pi-check"
+        type="submit"
+        [loading]="saving()"
+        data-testid="save-button"
+      />
+    </div>
+  </div>
+
+  <div class="page-card">
+    <h3 class="page-card__title">群組資料</h3>
+
+    <div class="field">
+      <label class="field__label" for="description">
+        群組名稱<span class="field__required">*</span>
+      </label>
+      <input
+        id="description"
+        pInputText
+        class="field__control"
+        formControlName="description"
+        placeholder="請輸入群組名稱"
+        maxlength="100"
+        data-testid="input-description"
+      />
+      @if (invalid('description')) {
+        <small class="field__error">群組名稱為必填。</small>
+      }
+    </div>
+  </div>
+</form>
